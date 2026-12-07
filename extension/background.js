@@ -63,10 +63,10 @@ async function adoptExisting() {
   } catch (e) {}
 }
 
-adoptExisting().finally(() => {
-  connect();
-  refreshBadges();
-});
+// Conecta primeiro (nunca depende da busca da janela antiga), depois tenta re-adotar.
+connect();
+refreshBadges();
+Promise.race([adoptExisting(), sleep(3000)]).finally(refreshBadges);
 
 // ---------------------------------------------------------------- barra do navegador
 // O ícone mostra, em cada janela, se é a janela que o Claude controla.
@@ -269,12 +269,17 @@ async function exec(tabId, code) {
 const NEED = "__claude_need_inject__";
 function blocked(e) {
   // só traduz erros de permissão; erros da própria ação passam como estão
-  if (/host permission|Missing host|cannot access|Cannot access|about:|moz-extension/i.test(e.message))
+  if (/host permission|Missing host|cannot access|Cannot access|about:|moz-extension|unexpected error/i.test(e.message))
     throw new Error("Não consigo acessar esta página (páginas internas do Firefox, como about: e a loja de extensões, são bloqueadas). Navegue para um site normal.");
   throw e;
 }
 
+const PAGE_OK = /^(https?|file|data):/i;
+
 async function content(tabId, cmd, args) {
+  const tab = await browser.tabs.get(tabId);
+  if (!PAGE_OK.test(tab.url || ""))
+    throw new Error(`Não consigo acessar esta página (${(tab.url || "").split("?")[0]}): páginas internas do Firefox, como about: e a loja de extensões, são bloqueadas. Navegue para um site normal.`);
   const call = `typeof window.__claudeFx === "function" ? window.__claudeFx(${JSON.stringify(cmd)}, ${JSON.stringify(args)}) : ${JSON.stringify(NEED)}`;
   const r = await exec(tabId, call).catch(blocked);
   if (r !== NEED) return r;
