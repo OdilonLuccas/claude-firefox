@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  body{margin:0;width:300px;font:13px/1.4 system-ui,sans-serif;background:#1f1e1d;color:#f5f4ef}
+  header{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #3a3936}
+  header img{width:20px;height:20px}
+  header b{font-size:14px}
+  .dot{margin-left:auto;width:9px;height:9px;border-radius:50%;background:#777}
+  .dot.on{background:#D97757}.dot.paused{background:#bbb}
+  main{padding:12px 14px}
+  .state{font-weight:600;margin-bottom:6px}
+  .muted{color:#a8a69f;font-size:12px}
+  ul{list-style:none;padding:0;margin:8px 0 0;max-height:150px;overflow:auto}
+  li{padding:4px 0;border-top:1px solid #2e2d2a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  li.active::before{content:"▸ ";color:#D97757}
+  footer{display:flex;gap:6px;padding:10px 14px 14px}
+  button{flex:1;border:0;border-radius:8px;padding:7px 6px;font:600 12px system-ui,sans-serif;cursor:pointer;background:#3a3936;color:#f5f4ef}
+  button.primary{background:#D97757;color:#fff}
+  button:disabled{opacity:.4;cursor:default}
+</style>
+</head>
+<body>
+  <header><img src="icon.svg" alt=""><b>Claude no Firefox</b><span class="muted" id="ver"></span><span class="dot" id="dot"></span></header>
+  <main>
+    <div class="state" id="state">…</div>
+    <div class="muted" id="detail"></div>
+    <ul id="tabs"></ul>
+  </main>
+  <footer>
+    <button id="pause" class="primary">Pausar</button>
+    <button id="focus">Ir para a janela</button>
+    <button id="end">Encerrar</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

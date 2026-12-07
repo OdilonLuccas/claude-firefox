@@ -1,0 +1,34 @@
+{
+  "manifest_version": 2,
+  "name": "Claude no Firefox",
+  "version": "2.0.0",
+  "description": "Deixa o Claude (Claude Code e Claude Desktop) controlar o Firefox numa janela própria: abrir abas, ler páginas, clicar, digitar e tirar prints, sem atrapalhar suas janelas.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "claude-firefox@claude-firefox.local",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "nativeMessaging",
+    "tabGroups",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_icon": "icon.svg",
+    "default_title": "Claude no Firefox",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  }
+}
