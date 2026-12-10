@@ -54,3 +54,12 @@ Depois disso, é só pedir ao Claude, por exemplo: *"abre o Firefox e procura va
 
 ## Licença
 MIT. Projeto independente, sem vínculo com a Anthropic ou a Mozilla.
+
+<!-- portfolio-links -->
+---
+
+### 🔗 Faz parte do meu portfólio
+Trilha **Automação e IA** em [odilonluccas.github.io](https://odilonluccas.github.io/#p-firefox), onde mostro como meus projetos se conectam.
+**Projetos relacionados:** [Monitor GLPI](https://github.com/OdilonLuccas/glpi-ticket-monitor) · [Agente AppSec](https://github.com/OdilonLuccas/dio_final_projeto)
+
+[Portfólio](https://odilonluccas.github.io) · [LinkedIn](https://www.linkedin.com/in/odilonluccas) · [GitHub](https://github.com/OdilonLuccas)
